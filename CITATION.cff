@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this paper, GAP 4 verification script, or Lean 4 formalization, please cite it as below."
+title: "Large multiple holomorphs of finite 2-groups of class two (Resolution of Kourovka Notebook Problem 20.108(c) for p = 2)"
+authors:
+  - family-names: "Liu"
+    given-names: "Gaoli"
+    email: "heins001@qq.com"
+version: "1.0.0"
+date-released: "2026-12-14"
+url: "https://github.com/He1ns/kourovka-20-108c-p2-solution"
+repository-code: "https://github.com/He1ns/kourovka-20-108c-p2-solution"
+license: "MIT"
+keywords:
+  - "Kourovka Notebook"
+  - "Problem 20.108(c)"
+  - "multiple holomorph"
+  - "finite 2-groups"
+  - "special 2-groups"
+  - "central automorphisms"
+  - "Lean 4"
+  - "GAP 4"

@@ -1,0 +1,589 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newtheorem*{maintheoremA}{Theorem A}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Hol}{Hol}
+\DeclareMathOperator{\NHol}{NHol}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Alt}{Alt}
+\DeclareMathOperator{\Rad}{Rad}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\Img}{Im}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Autc}{\Aut_c}
+\newcommand{\AGammaL}{\mathrm{A}\Gamma\mathrm{L}}
+
+\renewcommand{\qedsymbol}{$\blacksquare$}
+
+\setlength{\emergencystretch}{3em}% absorbs over-long inline formulas
+
+\title[Large multiple holomorphs of finite $2$-groups of class two]{Large multiple holomorphs of finite $2$-groups of class two}
+
+\author{Gaoli Liu}
+\email{heins001@qq.com}
+
+\subjclass[2020]{20D45, 20D15, 20B35}
+\keywords{Multiple holomorph, finite $2$-groups, special $2$-groups, central automorphisms, Kourovka Notebook}
+
+\begin{document}
+
+\begin{abstract}
+Let $G$ be a finite group, let $\Hol(G) = N_{S(G)}(\rho(G))$ be its holomorph, and let $T(G) = N_{S(G)}(\Hol(G))/\Hol(G)$ be the quotient associated with its multiple holomorph. Problem~20.108(c) of the Kourovka Notebook asks whether there exists a finite $p$-group $G$ such that $|T(G)|$ has a prime divisor not dividing $(p-1)p$. Caranti and Tsang (2023) settled the question for every odd prime $p$, embedding arbitrary finite groups into $T(G)$ for finite $p$-groups $G$ of class two and order $p^{n+\binom{n}{2}}$, while leaving the characteristic~$2$ case open because their bilinear decomposition requires dividing by~$2$.
+
+We resolve the $p=2$ case completely. First, for any special $2$-group $G$ of exponent~$4$ with $|G/G'| = 2^n$, $|G'| = 2^m$, and $\Aut(G) = \Autc(G)$, we prove that the full direct product $\GL_n(\F_2) \times \GL_m(\F_2)$ embeds linearly into $N_{S(G)}(\Hol(G))$ and that
+\[
+T(G) \cong \F_2^{\,m\binom{n}{2}} \rtimes \bigl(\GL_n(\F_2) \times \GL_m(\F_2)\bigr).
+\]
+Second, for every integer $n \ge 4$, we construct an explicit path-graph special $2$-group $P_n$ of order $2^{2n-1}$ satisfying $\Aut(P_n) = \Autc(P_n)$; consequently, every finite group $H$ embeds into $T(P_n)$ (and into $N_{S(P_n)}(\Hol(P_n))$) for every $n \ge 4$ with $H \hookrightarrow \GL_n(\F_2)$---in particular for every $n \ge \max(4, |H|)$---compressing the group order exponent from quadratic to linear. Third, we construct an explicit group $G_{32} = (\Z[\omega]/(4)) \rtimes C_2$ of order~$32$ (identified in GAP~4 as \texttt{SmallGroup(32, 33)}) with $T(G_{32}) \cong S_4$ (so $3 \mid |T(G_{32})|$); an exhaustive GAP~4 enumeration over all $73$ nontrivial finite $2$-groups of order at most~$32$ shows that $G_{32}$ is the unique finite $2$-group of order $\le 32$ whose $|T(G)|$ is divisible by an odd prime. We also construct a special $2$-group $G_{64}$ of order~$64$ (\texttt{SmallGroup(64, 223)}) whose automorphism group is a $2$-group of order~$2^9$ while still satisfying $3 \mid |T(G_{64})|$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $G$ be a finite group, viewed as acting on itself via the right regular representation $\rho : G \to S(G)$, $\rho(g)(x) = xg$. Its \emph{holomorph} is the normalizer
+\[
+\Hol(G) := N_{S(G)}(\rho(G)) = \rho(G) \rtimes \Aut(G),
+\]
+and its \emph{multiple holomorph}, introduced by G.~A.~Miller~\cite{Mil08}, is the iterated normalizer $\NHol(G) := N_{S(G)}(\Hol(G))$. The quotient group
+\[
+T(G) := \NHol(G)/\Hol(G)
+\]
+acts regularly by conjugation on the set of regular subgroups $N \trianglelefteq \Hol(G)$ with $N \cong G$ and $N_{S(G)}(N) = \Hol(G)$.
+
+For many classical families of finite $p$-groups---including finite abelian groups, dihedral and generalized quaternion $2$-groups~\cite{Koh15}, and various odd-order $p$-groups of small nilpotency class~\cite{Car18}---every prime divisor of $|T(G)|$ divides $(p-1)p$. This prompted Problem~20.108(c) in the Kourovka Notebook~\cite{KM} (attributed to A.~Caranti within C.~Tsang's Problem~20.108): does there exist a finite $p$-group $G$ such that $|T(G)|$ has a prime divisor not dividing $(p-1)p$?
+
+Caranti and Tsang~\cite{CT23} gave a definitive affirmative answer for every \emph{odd} prime~$p$: for each odd prime $p$ and integer $n \ge 4$, they constructed finite $p$-groups $G$ of nilpotency class~$2$ and order $p^{n+\binom{n}{2}}$ such that $\GL_n(\F_p) \times \GL_{\binom{n}{2}-n}(\F_p)$ embeds in $T(G)$, showing in particular that every finite group embeds in $T(G)$ for some finite $p$-group~$G$. Their method explicitly assumes $p > 2$: in class~$2$, the $p$-th power map $(xy)^p = x^p y^p [y,x]^{\binom{p}{2}}$ fails to be a homomorphism at $p=2$, and their decomposition of $\Aut(G)$-equivariant bilinear forms into symmetric and alternating summands relies critically on the invertibility of~$2$ in $\F_p$.
+
+The purpose of this paper is to close the remaining $p=2$ case completely and to establish a universal embedding theorem for finite $2$-groups of class~$2$ with linear order exponent. Instead of attempting to mimic odd-prime power-map rigidity, we exploit the non-linearity of the squaring map in special $2$-groups of exponent~$4$: because the diagonal of an $\F_2$-bilinear deformation can freely modify the squaring map, the entire general linear direct product $\GL_n(\F_2) \times \GL_m(\F_2)$ embeds directly as linear permutations in $\NHol(G)$.
+
+\begin{maintheoremA}
+Let $G$ be a finite special $2$-group of exponent~$4$ (meaning $G' = Z(G) = \Phi(G)$ is elementary abelian) with $|G/G'| = 2^n$ and $|G'| = 2^m$. Assume that every automorphism of $G$ is central, i.e., $\Aut(G) = \Autc(G)$. Then:
+\begin{enumerate}
+    \item In bilinear coordinates $G = \F_2^n \times \F_2^m$ (Section~\ref{sec:prelim}), the map $(A, B) \mapsto \theta_{A,B}$, where $\theta_{A,B}(a,c) = (Aa, Bc)$, is an injective homomorphism from $\GL_n(\F_2) \times \GL_m(\F_2)$ into $\NHol(G)$ whose image intersects $\Hol(G)$ trivially.
+    \item There is an exact semidirect product decomposition
+    \[
+    T(G) \cong \Alt(\F_2^n, \F_2^m) \rtimes \bigl(\GL_n(\F_2) \times \GL_m(\F_2)\bigr)
+    \cong \F_2^{\,m\binom{n}{2}} \rtimes \bigl(\GL_n(\F_2) \times \GL_m(\F_2)\bigr),
+    \]
+    where $(A, B) \in \GL_n(\F_2) \times \GL_m(\F_2)$ acts on $\Delta \in \Alt(\F_2^n, \F_2^m)$ by $((A, B)\cdot \Delta)(u, v) = B\,\Delta(A^{-1}u, A^{-1}v)$.
+\end{enumerate}
+\end{maintheoremA}
+
+To realize the hypothesis $\Aut(G) = \Autc(G)$ with minimal order growth, we introduce an explicit path-graph family $P_n$ ($n \ge 4$) of order $2^{2n-1}$ (Section~\ref{sec:path}), replacing the quadratic exterior-square dimension $\binom{n}{2}$ of~\cite{Car16,CT23} with the linear dimension $n-1$.
+
+\begin{theorem}\label{thm:path}
+For every integer $n \ge 4$, the class-$2$ group $P_n$ of order $2^{2n-1}$ defined by
+\begin{multline*}
+P_n = \bigl\langle x_0, x_1, \dots, x_{n-1} \;\big|\; \text{\rm class } 2,\; [x_i,x_j]^2 = 1,\; [x_i,x_j] = 1\ (|i-j| \ge 2),\\
+x_0^2 = x_1^2 = 1,\; x_j^2 = [x_{j-2}, x_{j-1}]\ (2 \le j \le n-1) \bigr\rangle
+\end{multline*}
+is a special $2$-group of exponent~$4$ satisfying $\Aut(P_n) = \Autc(P_n) \cong C_2^{n(n-1)}$ and
+\[
+T(P_n) \cong \F_2^{\,(n-1)\binom{n}{2}} \rtimes \bigl(\GL_n(\F_2) \times \GL_{n-1}(\F_2)\bigr).
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:embed}
+Every finite group $H$ embeds into $T(P_n)$---and directly into $\NHol(P_n)$---for any integer $n \ge 4$ such that $H \hookrightarrow \GL_n(\F_2)$ (in particular, for $n = \max(4, |H|)$). Consequently, for every prime~$q$, there exists a finite $2$-group $G$ of class~$2$ and exponent~$4$ such that $q \mid |T(G)|$.
+\end{corollary}
+
+Finally, we investigate small orders where an odd prime divides $|T(G)|$ (Section~\ref{sec:small}). Using the Eisenstein quotient ring $R = \Z[\omega]/(4)$ ($\omega^2 + \omega + 1 = 0$), we obtain an explicit example of order~$32$, together with an example of order~$64$ showing that odd prime divisors of $|T(G)|$ do not require odd prime divisors of $|\Aut(G)|$.
+
+\begin{theorem}\label{thm:G32}
+Let $R = \Z[\omega]/(4)$ and let $\sigma \in \Aut(R)$ be multiplication by $1 + 2\omega$. The semidirect product $G_{32} = R \rtimes_{\sigma} C_2$ of order~$32$ satisfies $\Aut(G_{32}) \cong C_2^6 \rtimes C_3$ (of order~$192$) and
+\[
+T(G_{32}) \cong \AGammaL_1(\F_4) \cong S_4.
+\]
+In particular, $|T(G_{32})| = 24$ is divisible by~$3$.
+\end{theorem}
+
+As detailed in Remark~\ref{rem:gap}, an exhaustive GAP~4 census over all $73$ nontrivial finite $2$-groups of order at most~$32$ confirms that $G_{32} \cong \texttt{SmallGroup(32, 33)}$ is in fact the \emph{unique} finite $2$-group of order $\le 32$ for which $|T(G)|$ is not a power of~$2$.
+
+\begin{proposition}\label{prop:G64}
+There exists a special $2$-group $G_{64}$ of order~$64$ and exponent~$4$ such that $|\Aut(G_{64})| = 2^9$ (so $\Hol(G_{64})$ is a $2$-group of order~$2^{15}$) while $3 \mid |T(G_{64})|$.
+\end{proposition}
+
+All small-order witnesses and the minimality and uniqueness census up to order~$32$ are verified in GAP~4, while the infinite-family results---Theorem~A(1), Theorem~\ref{thm:path} ($\Aut(P_n) = \Autc(P_n)$ for all $n \ge 4$), and Corollary~\ref{cor:embed}---are machine-checked in Lean~4 (Section~\ref{sec:comp}).
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout the paper, permutations in $S(G)$ act on the left and compose from right to left: $(f \circ g)(x) = f(g(x))$. The right regular representation $\rho(g)(x) = xg$ satisfies $\rho(g_1) \circ \rho(g_2) = \rho(g_2 g_1)$, and for any $\alpha \in \Aut(G)$ and $g \in G$ we have $\alpha \circ \rho(g) \circ \alpha^{-1} = \rho(\alpha(g))$. In particular, $\Hol(G) = \rho(G) \rtimes \Aut(G)$, and the stabilizer of $1 \in G$ in $\Hol(G)$ is $\Aut(G)$.
+
+We recall the standard Miller--Caranti--Tsang characterization of $T(G)$ in our left-composition convention; see~\cite{Mil08,Car18,CT23}.
+
+\begin{lemma}\label{lem:miller}
+Let $G$ be a finite group.
+\begin{enumerate}
+    \item Let $N \trianglelefteq \Hol(G)$ be a regular subgroup of $S(G)$. For each $y \in G$, let $\nu(y) = \rho(y) \circ \gamma(y)$ be the unique element of $N$ sending $1 \mapsto y$, where $\gamma(y) \in \Aut(G)$. Defining a binary operation on $G$ by
+    \[
+    x \circ_\gamma y := \nu(y)(x) = \gamma(y)(x) \cdot y,
+    \]
+    the pair $(G, \circ_\gamma)$ is a group isomorphic to $N$ (with the same identity element~$1$), and $\gamma : (G, \circ_\gamma)^{\mathrm{op}} \to \Aut(G)$ is a homomorphism (i.e., $\gamma(x \circ_\gamma y) = \gamma(y) \circ \gamma(x)$) that is $\Aut(G)$-equivariant:
+    \[
+    \gamma(\alpha(y)) = \alpha \circ \gamma(y) \circ \alpha^{-1} \qquad \text{for all } \alpha \in \Aut(G),\ y \in G.
+    \]
+    \item If $\vartheta \in S(G)$ fixes~$1$ and is a group isomorphism $\vartheta : (G, \cdot) \xrightarrow{\sim} (G, \circ_\gamma)$ for a regular normal subgroup $N \trianglelefteq \Hol(G)$, then $\vartheta \rho(G) \vartheta^{-1} = N$ and $\vartheta \in \NHol(G)$. Conversely, every coset in $T(G) = \NHol(G)/\Hol(G)$ has a representative $\vartheta \in \NHol(G)$ with $\vartheta(1) = 1$, which is a group isomorphism $(G, \cdot) \xrightarrow{\sim} (G, \circ_\gamma)$ for the regular normal subgroup $N = \vartheta \rho(G) \vartheta^{-1} \trianglelefteq \Hol(G)$.
+    \item The cardinality $|T(G)|$ equals the number of regular subgroups $N \trianglelefteq \Hol(G)$ isomorphic to $G$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Since $N$ is regular, $\nu(y) \circ \nu(x)$ sends $1$ to $\nu(y)(x) = x \circ_\gamma y$, so $\nu(y) \circ \nu(x) = \nu(x \circ_\gamma y)$, giving associativity and $N \cong (G, \circ_\gamma)^{\mathrm{op}} \cong (G, \circ_\gamma)$. On the other hand,
+\[
+\nu(y) \circ \nu(x) = \rho(y) \circ \gamma(y) \circ \rho(x) \circ \gamma(x) = \rho(\gamma(y)(x) \cdot y) \circ \bigl(\gamma(y) \circ \gamma(x)\bigr).
+\]
+Comparing the $\Aut(G)$-components yields $\gamma(x \circ_\gamma y) = \gamma(y) \circ \gamma(x)$. For $\alpha \in \Aut(G)$, $\alpha \circ \nu(y) \circ \alpha^{-1} = \rho(\alpha(y)) \circ (\alpha \circ \gamma(y) \circ \alpha^{-1}) \in N$ sends $1 \mapsto \alpha(y)$, so it equals $\nu(\alpha(y))$, proving $\Aut(G)$-equivariance.
+
+(2) For any isomorphism $\vartheta : (G, \cdot) \xrightarrow{\sim} (G, \circ_\gamma)$, we have
+\[
+(\vartheta \circ \rho(y) \circ \vartheta^{-1})(x) = \vartheta\bigl(\vartheta^{-1}(x) \cdot y\bigr) = x \circ_\gamma \vartheta(y) = \nu(\vartheta(y))(x),
+\]
+so $\vartheta \rho(G) \vartheta^{-1} = N$. Because $N \trianglelefteq \Hol(G)$, we obtain $\Hol(G) \le N_{S(G)}(N) = \vartheta \Hol(G) \vartheta^{-1}$, and finiteness of $G$ forces equality, i.e., $\vartheta \in \NHol(G)$. Conversely, given any coset $\vartheta \Hol(G)$, replacing $\vartheta$ by $\rho(\vartheta(1))^{-1} \circ \vartheta$ (which lies in $\Hol(G)\vartheta = \vartheta\Hol(G)$ since $\Hol(G) \trianglelefteq \NHol(G)$) achieves $\vartheta(1) = 1$; then $N = \vartheta \rho(G) \vartheta^{-1} \trianglelefteq \Hol(G)$ is regular, and comparing images of~$1$ gives $\vartheta \circ \rho(y) \circ \vartheta^{-1} = \nu(\vartheta(y))$, whence $\vartheta(xy) = \vartheta(x) \circ_\gamma \vartheta(y)$.
+
+(3) By (2), $\NHol(G)$ acts transitively by conjugation on the set of regular subgroups $N \trianglelefteq \Hol(G)$ with $N \cong G$, and the stabilizer of $\rho(G)$ is $N_{S(G)}(\rho(G)) = \Hol(G)$.
+\end{proof}
+
+We now fix bilinear coordinates for special $2$-groups of exponent~$4$. Let $V = \F_2^n$ and $W = \F_2^m$, and let $\beta_0 : V \times V \to W$ be an $\F_2$-bilinear map. Define a binary operation on $G = V \times W$ by
+\begin{equation}\label{eq:bilinear-group}
+(a, c) \cdot (b, d) := \bigl(a + b,\; c + d + \beta_0(a, b)\bigr).
+\end{equation}
+Bilinearity of $\beta_0$ ensures associativity, with identity $(0, 0)$ and inverse $(a, c)^{-1} = (a, c + \beta_0(a, a))$. The squaring and commutator maps are given by
+\[
+(a, c)^2 = \bigl(0, q(a)\bigr), \qquad [(a, c), (b, d)] = \bigl(0, \omega(a, b)\bigr),
+\]
+where $q(a) := \beta_0(a, a)$ is quadratic and $\omega(a, b) := \beta_0(a, b) + \beta_0(b, a) = q(a+b) + q(a) + q(b)$ is alternating bilinear. For $n, m \ge 1$, the group $G$ is a special $2$-group of exponent~$4$ (i.e., $G' = Z(G) = \Phi(G) = \{0\} \times W$) if and only if $\Img(\omega)$ spans $W$ and $\Rad(\omega) := \{u \in V : \omega(u, V) = 0\} = \{0\}$ (note that $\omega \ne 0$ automatically forces $q \ne 0$ and hence exponent~$4$). Conversely, every special $2$-group $G$ of exponent~$4$ with $|G/G'| = 2^n$ and $|G'| = 2^m$ admits such a coordinate model by choosing an $\F_2$-basis $x_1, \dots, x_n$ of $G/G'$ (lifted to $G$) and writing every element uniquely as $x_1^{a_1} \cdots x_n^{a_n} c$ with $a_i \in \{0, 1\}$ and $c \in G'$: multiplying two normal forms yields~\eqref{eq:bilinear-group} with
+\[
+\beta_0(a, b) = \sum_{1 \le j < i \le n} a_i b_j [x_i, x_j] + \sum_{i=1}^n a_i b_i x_i^2.
+\]
+We identify $\{0\} \times W$ with $W$. The group of central automorphisms of a special $2$-group $G$ of exponent~$4$ is
+\[
+\Autc(G) = \bigl\{\mu_L : (a, c) \mapsto (a, c + L(a)) \;\big|\; L \in \Hom_{\F_2}(V, W)\bigr\} \cong C_2^{nm}.
+\]
+
+\section{Linear embedding for special $2$-groups of exponent~$4$}\label{sec:mainA}
+
+\begin{proof}[Proof of Theorem~A]
+Identify $G = (V \times W, \cdot)$ via~\eqref{eq:bilinear-group}, where $V = \F_2^n$, $W = \F_2^m$, and $G' = Z(G) = \Phi(G) = W$. By assumption, $\Aut(G) = \Autc(G)$, so $\Hol(G) = \rho(G) \rtimes \Autc(G)$.
+
+\emph{Step~1: Proof of~(1).}
+Fix $(A, B) \in \GL_n(\F_2) \times \GL_m(\F_2)$ and set $\theta_{A,B}(a, c) = (Aa, Bc)$. Since $\Hol(G)$ is finite, it suffices to check that conjugation by $\theta_{A,B}$ maps $\Autc(G)$ and $\rho(G)$ into $\Hol(G)$. For any $\mu_L \in \Autc(G)$ and $(a, c) \in V \times W$,
+\begin{align*}
+(\theta_{A,B} \circ \mu_L \circ \theta_{A,B}^{-1})(a, c)
+&= \theta_{A,B}\bigl(A^{-1}a,\; B^{-1}c + L(A^{-1}a)\bigr) \\
+&= \bigl(a,\; c + (BLA^{-1})(a)\bigr)
+= \mu_{BLA^{-1}}(a, c),
+\end{align*}
+which lies in $\Autc(G)$. Next, for any $(b, d) \in G$, define the $\F_2$-linear map $L_b \in \Hom_{\F_2}(V, W)$ by
+\[
+L_b(a) := B\,\beta_0(A^{-1}a, b) + \beta_0(a, Ab).
+\]
+In characteristic~$2$, we have $L_b(a) + \beta_0(a, Ab) = B\,\beta_0(A^{-1}a, b)$, and hence for all $(a, c) \in V \times W$,
+\begin{align*}
+(\theta_{A,B} \circ \rho(b, d) \circ \theta_{A,B}^{-1})(a, c)
+&= \theta_{A,B}\bigl(A^{-1}a + b,\; B^{-1}c + d + \beta_0(A^{-1}a, b)\bigr) \\
+&= \bigl(a + Ab,\; c + Bd + B\,\beta_0(A^{-1}a, b)\bigr) \\
+&= \rho(Ab, Bd)\bigl(a,\; c + L_b(a)\bigr) \\
+&= \bigl(\rho(Ab, Bd) \circ \mu_{L_b}\bigr)(a, c) \in \Hol(G).
+\end{align*}
+Therefore $\theta_{A,B} \in \NHol(G)$. Clearly $\theta_{A_1, B_1} \circ \theta_{A_2, B_2} = \theta_{A_1 A_2, B_1 B_2}$. Moreover, $\theta_{A,B}(0,0) = (0,0)$, while the stabilizer of $(0,0)$ in $\Hol(G)$ is $\Aut(G) = \Autc(G)$, every element of which acts trivially on both $G/W = V$ and $W$. Hence $\theta_{A,B} \in \Hol(G)$ if and only if $(A, B) = (I_n, I_m)$. This proves~(1).
+
+\emph{Step~2: Proof of~(2).}
+Let $\vartheta \in \NHol(G)$ satisfy $\vartheta(0,0) = (0,0)$. By Lemma~\ref{lem:miller}(2), $\vartheta : (G, \cdot) \xrightarrow{\sim} (G, \circ_\gamma)$ is a group isomorphism, where $\gamma : (G, \circ_\gamma)^{\mathrm{op}} \to \Aut(G) = \Autc(G)$ corresponds to the regular normal subgroup $N_\gamma = \vartheta \rho(G) \vartheta^{-1} \trianglelefteq \Hol(G)$. Because every element of $\Autc(G)$ acts trivially modulo~$W$, we have
+\[
+x \circ_\gamma y = \gamma(y)(x) \cdot y \equiv x \cdot y \pmod{W}
+\]
+for all $x, y \in G$. Consequently, $(G, \circ_\gamma)/W \cong (G, \cdot)/W \cong C_2^n$ is elementary abelian, which implies $\Phi(G, \circ_\gamma) \le W$. Since $(G, \circ_\gamma) \cong G$ has $|\Phi(G, \circ_\gamma)| = |\Phi(G)| = |W|$, it follows that $\Phi(G, \circ_\gamma) = W$.
+
+Now $\Autc(G) \cong C_2^{nm}$ is elementary abelian of exponent~$2$, so the homomorphism $\gamma : (G, \circ_\gamma)^{\mathrm{op}} \to \Autc(G)$ vanishes on $\Phi(G, \circ_\gamma) = W$ and factors through $(G/W, +) = V$. Writing $\gamma(b, d) = \mu_{\Delta(\cdot, b)}$ for a unique $\F_2$-bilinear map $\Delta : V \times V \to W$, the circle operation takes the explicit form
+\begin{equation}\label{eq:circle-delta}
+(a, c) \circ_\Delta (b, d) = \bigl(a + b,\; c + d + \beta_0(a, b) + \Delta(a, b)\bigr).
+\end{equation}
+Since $\vartheta : (G, \cdot) \xrightarrow{\sim} (G, \circ_\Delta)$ is an isomorphism preserving the characteristic subgroup $W = \Phi(G) = \Phi(G, \circ_\Delta)$, it induces $\F_2$-linear automorphisms $\mathrm{res}_V(\vartheta) \in \GL_n(\F_2)$ on $G/W = V$ and $\mathrm{res}_W(\vartheta) \in \GL_m(\F_2)$ on $W$. Replacing $\vartheta$ by $\vartheta \circ \mu_L$ for $\mu_L \in \Autc(G)$ does not alter $(\mathrm{res}_V(\vartheta), \mathrm{res}_W(\vartheta))$, so we obtain a well-defined homomorphism
+\[
+\mathrm{res} : T(G) \longrightarrow \GL_n(\F_2) \times \GL_m(\F_2), \qquad
+\vartheta\,\Hol(G) \longmapsto \bigl(\mathrm{res}_V(\vartheta),\, \mathrm{res}_W(\vartheta)\bigr).
+\]
+By Step~1, $\mathrm{res}$ is split surjective with section $(A, B) \mapsto \theta_{A,B}\,\Hol(G)$.
+
+It remains to identify $\ker(\mathrm{res})$ and the conjugation action. Suppose $\vartheta \in \NHol(G)$ fixes $(0,0)$ and lies in $\ker(\mathrm{res})$. Then $\vartheta(a, c) = (a, c + \psi(a))$ for some function $\psi : V \to W$ with $\psi(0) = 0$. The isomorphism condition $\vartheta((a,c) \cdot (b,d)) = \vartheta(a,c) \circ_\Delta \vartheta(b,d)$ simplifies via~\eqref{eq:bilinear-group} and~\eqref{eq:circle-delta} to
+\begin{equation}\label{eq:polar-psi}
+\psi(a + b) + \psi(a) + \psi(b) = \Delta(a, b) \qquad \text{for all } a, b \in V.
+\end{equation}
+Setting $a = b$ forces $\Delta(a, a) = \psi(0) = 0$, so $\Delta \in \Alt(V, W)$.
+
+Conversely, let $\Delta \in \Alt(V, W)$ be arbitrary. First observe that the corresponding subgroup $N_\Delta = \{\nu_\Delta(b, d) : (b, d) \in G\} \le \Hol(G)$, where $\nu_\Delta(b, d)(a, c) = (a, c) \circ_\Delta (b, d)$, is normal in $\Hol(G)$: it is centralized by $\Autc(G)$ because $\Delta$ depends only on $V$, and for any $(u, w) \in G$ a direct calculation in characteristic~$2$ gives
+\[
+\bigl(\rho(u, w) \circ \nu_\Delta(b, d) \circ \rho(u, w)^{-1}\bigr)(a, c)
+= \nu_\Delta\bigl(b,\; d + \Delta(u, b) + \omega(u, b)\bigr)(a, c),
+\]
+which belongs to $N_\Delta$. Fixing a basis $e_1, \dots, e_n$ of $V$, define $\psi_\Delta : V \to W$ by
+\[
+\psi_\Delta\Bigl(\sum_{i=1}^n a_i e_i\Bigr) := \sum_{1 \le i < j \le n} a_i a_j\,\Delta(e_i, e_j),
+\]
+and set $\varphi_\Delta(a, c) := (a, c + \psi_\Delta(a)) \in S(G)$. Since $\Delta(e_j, e_i) = \Delta(e_i, e_j)$ and $\Delta(e_i, e_i) = 0$, direct expansion verifies~\eqref{eq:polar-psi} for $\psi = \psi_\Delta$. Thus $\varphi_\Delta : (G, \cdot) \xrightarrow{\sim} (G, \circ_\Delta)$ is a group isomorphism, so Lemma~\ref{lem:miller}(2) yields $\varphi_\Delta \in \NHol(G)$ and $\varphi_\Delta\,\Hol(G) \in \ker(\mathrm{res})$. Any two solutions $\psi, \psi'$ of~\eqref{eq:polar-psi} for the same $\Delta$ differ by a linear map $L \in \Hom_{\F_2}(V, W)$, so the corresponding permutations differ by $\mu_L \in \Autc(G) \le \Hol(G)$. Moreover, $\psi_{\Delta_1 + \Delta_2} = \psi_{\Delta_1} + \psi_{\Delta_2}$ implies $\varphi_{\Delta_1} \circ \varphi_{\Delta_2} = \varphi_{\Delta_1 + \Delta_2}$, and $\varphi_\Delta \in \Hol(G)$ if and only if $\psi_\Delta$ is linear, i.e., $\Delta = 0$. Therefore $\Delta \mapsto \varphi_\Delta\,\Hol(G)$ is an isomorphism $\Alt(V, W) \xrightarrow{\sim} \ker(\mathrm{res})$.
+
+Finally, for any $(A, B) \in \GL_n(\F_2) \times \GL_m(\F_2)$ and $\Delta \in \Alt(V, W)$,
+\[
+(\theta_{A,B} \circ \varphi_\Delta \circ \theta_{A,B}^{-1})(a, c)
+= \bigl(a,\; c + B\,\psi_\Delta(A^{-1}a)\bigr).
+\]
+The polarization of $a \mapsto B\,\psi_\Delta(A^{-1}a)$ is
+\begin{multline*}
+B\bigl(\psi_\Delta(A^{-1}(u+v)) + \psi_\Delta(A^{-1}u) + \psi_\Delta(A^{-1}v)\bigr) \\
+= B\,\Delta(A^{-1}u, A^{-1}v) = \bigl((A, B) \cdot \Delta\bigr)(u, v),
+\end{multline*}
+which shows that $\theta_{A,B} \circ \varphi_\Delta \circ \theta_{A,B}^{-1} \equiv \varphi_{(A, B)\cdot \Delta} \pmod{\Autc(G)}$. Since $\dim_{\F_2} \Alt(V, W) = m\binom{n}{2}$, the proof is complete.
+\end{proof}
+
+\section{The path-graph family $P_n$ of order $2^{2n-1}$}\label{sec:path}
+
+Let $n \ge 4$ be an integer. Set $V = \F_2^n$ with basis $e_0, e_1, \dots, e_{n-1}$ and $W = \F_2^{n-1}$ with basis $z_0, z_1, \dots, z_{n-2}$. Note that the presentation in Theorem~\ref{thm:path} forces $|P_n'| \le 2^{n-1}$ and $|P_n/P_n'| \le 2^n$, hence $|P_n| \le 2^{2n-1}$; since the coordinate group $(V \times W, \cdot)$ of order $2^{2n-1}$ defined below satisfies all defining relations, it is isomorphic to $P_n$. Writing vectors $a = (a_0, \dots, a_{n-1}) \in V$, we realize the group $P_n$ of Theorem~\ref{thm:path} via~\eqref{eq:bilinear-group} with $x_i = (e_i, 0)$, $z_k = [x_k, x_{k+1}]$, and bilinear multiplication map
+\[
+\beta_0(a, b) := \sum_{k=0}^{n-2} a_{k+1} b_k\, z_k \;+\; \sum_{j=2}^{n-1} a_j b_j\, z_{j-2}.
+\]
+The associated commutator and squaring maps on $u = (u_0, \dots, u_{n-1}),\, v = (v_0, \dots, v_{n-1}) \in V$ are (using $u_j^2 = u_j$ in $\F_2$):
+\begin{align}
+\omega(u, v) &= \sum_{k=0}^{n-2} (u_k v_{k+1} + u_{k+1} v_k)\, z_k, \label{eq:Pn-omega} \\
+q(u) &= \sum_{k=0}^{n-3} (u_k u_{k+1} + u_{k+2})\, z_k \;+\; u_{n-2} u_{n-1}\, z_{n-2}. \label{eq:Pn-q}
+\end{align}
+
+\begin{proof}[Proof of Theorem~\ref{thm:path}]
+By Theorem~A, it suffices to prove that $P_n$ is special of exponent~$4$ and that $\Aut(P_n) = \Autc(P_n)$.
+
+\emph{Step~1: Specialness.}
+By~\eqref{eq:Pn-omega}, $\omega(e_k, e_{k+1}) = z_k$ for $0 \le k \le n-2$, so $\Img(\omega)$ spans $W$. If $u \in \Rad(\omega)$, then for each $0 \le k \le n-2$ the $z_k$-coordinate of $\omega(u, e_k)$ is $u_{k+1} = 0$, giving $u_1 = \dots = u_{n-1} = 0$; then $\omega(u, e_1) = u_0 z_0 = 0$ gives $u_0 = 0$. Hence $\Rad(\omega) = \{0\}$, so $P_n' = Z(P_n) = \Phi(P_n) = W \cong C_2^{n-1}$.
+
+\emph{Step~2: Exact determination of the zero-square locus.}
+Let $I_0 := \{u \in V : q(u) = 0\}$, and take $u \in I_0$. Reading the coordinates of $q(u) = 0$ from~\eqref{eq:Pn-q} sequentially:
+\begin{itemize}
+    \item the $z_0$-coordinate gives $u_0 u_1 + u_2 = 0$, so $u_2 = u_0 u_1$;
+    \item the $z_1$-coordinate gives $u_1 u_2 + u_3 = 0$, so $u_3 = u_1(u_0 u_1) = u_0 u_1$;
+    \item inductively, for every $4 \le j \le n-1$, the $z_{j-2}$-coordinate gives $u_j = u_{j-2} u_{j-1} = (u_0 u_1)^2 = u_0 u_1$.
+\end{itemize}
+Because $n \ge 4$, both $n-2 \ge 2$ and $n-1 \ge 3$, so the $z_{n-2}$-coordinate yields $0 = u_{n-2} u_{n-1} = (u_0 u_1)^2 = u_0 u_1$. Substituting back forces $u_2 = \dots = u_{n-1} = 0$ and $u_0 u_1 = 0$. Conversely, $0, e_0, e_1$ satisfy $q(u) = 0$. Thus
+\[
+I_0 = \{0,\, e_0,\, e_1\}.
+\]
+
+\emph{Step~3: Fixing $e_0, e_1, z_0$.}
+Let $(A, B) \in \GL_n(\F_2) \times \GL_{n-1}(\F_2)$ be the pair of linear maps induced on $(V, W)$ by an automorphism $\alpha \in \Aut(P_n)$. Then
+\begin{equation}\label{eq:AB-compat}
+\omega(Au, Av) = B\,\omega(u, v) \qquad \text{and} \qquad q(Au) = B\,q(u)
+\end{equation}
+for all $u, v \in V$. By Step~2, $A$ permutes $I_0 \setminus \{0\} = \{e_0, e_1\}$. From~\eqref{eq:Pn-omega},
+\[
+\dim_{\F_2} \omega(e_0, V) = \dim_{\F_2} \langle z_0 \rangle = 1, \qquad
+\dim_{\F_2} \omega(e_1, V) = \dim_{\F_2} \langle z_0, z_1 \rangle = 2.
+\]
+Since $\omega(Av, V) = B(\omega(v, V))$ preserves dimension, $A$ cannot swap $e_0$ and $e_1$. Hence
+\begin{gather*}
+A(e_0) = e_0, \qquad A(e_1) = e_1, \\
+B(z_0) = B(\omega(e_0, e_1)) = \omega(A(e_0), A(e_1)) = z_0.
+\end{gather*}
+
+\emph{Step~4: Fixing $e_2, e_3, z_1, z_2$.}
+Write $u := A(e_2)$. From $\omega(u, e_0) = B(\omega(e_2, e_0)) = 0$ we get $u_1 z_0 = 0$, so $u_1 = 0$. Now $q(u) = B(q(e_2)) = B(z_0) = z_0$. Reading~\eqref{eq:Pn-q} coordinate by coordinate with $u_1 = 0$:
+\begin{itemize}
+    \item $z_0$-coordinate: $u_0 u_1 + u_2 = 1 \implies u_2 = 1$;
+    \item $z_1$-coordinate: $u_1 u_2 + u_3 = 0 \implies u_3 = 0$;
+    \item if $n \ge 5$, inductively for $4 \le r \le n-1$, the $z_{r-2}$-coordinate gives $u_r = u_{r-2} u_{r-1} = 0$.
+\end{itemize}
+Thus $u = e_2 + u_0 e_0$ for some $u_0 \in \F_2$, and consequently
+\[
+B(z_1) = \omega(A(e_1), A(e_2)) = \omega(e_1, e_2 + u_0 e_0) = z_1 + u_0 z_0.
+\]
+Next, set $w := A(e_3)$ (which exists since $n \ge 4$). From $\omega(w, e_0) = 0$ we get $w_1 = 0$, and from $\omega(w, e_1) = 0$ we get $w_0 z_0 + w_2 z_1 = 0$, whence $w_0 = w_2 = 0$. Therefore the $z_0$-coordinate of $q(w)$ is $w_0 w_1 + w_2 = 0$. On the other hand, $q(w) = B(q(e_3)) = B(z_1) = z_1 + u_0 z_0$ has $z_0$-coordinate $u_0$. Comparing yields $u_0 = 0$, so $A(e_2) = e_2$ and $B(z_1) = z_1$. Substituting $w_0 = w_1 = w_2 = 0$ into $q(w) = z_1$: the $z_1$-coordinate gives $w_3 = 1$; if $n \ge 5$, the $z_2$-coordinate gives $w_2 w_3 + w_4 = 0 \implies w_4 = 0$, and inductively $w_r = w_{r-2} w_{r-1} = 0$ for all $r \ge 5$. Hence $A(e_3) = e_3$ and $B(z_2) = \omega(A(e_2), A(e_3)) = z_2$.
+
+\emph{Step~5: Inductive locking for $4 \le j \le n-1$.}
+Suppose for some $j \in \{4, \dots, n-1\}$ that $A(e_i) = e_i$ for all $0 \le i \le j-1$ and $B(z_k) = z_k$ for all $0 \le k \le j-2$. Write $u := A(e_j)$. For every $0 \le i \le j-2$, we have $\omega(u, e_i) = B(\omega(e_j, e_i)) = 0$. For $i = 0$ this gives $u_1 = 0$; for $1 \le i \le j-2$ it gives $u_{i-1} z_{i-1} + u_{i+1} z_i = 0$, so $u_{i-1} = u_{i+1} = 0$. Since $j \ge 4$, these equations cover all indices $0, 1, \dots, j-1$, forcing $u_0 = u_1 = \dots = u_{j-1} = 0$. Substituting into $q(u) = B(q(e_j)) = B(z_{j-2}) = z_{j-2}$:
+\begin{itemize}
+    \item the $z_{j-2}$-coordinate gives $u_{j-2} u_{j-1} + u_j = 1 \implies u_j = 1$;
+    \item if $j \le n-2$, the $z_{j-1}$-coordinate gives $u_{j-1} u_j + u_{j+1} = 0 \implies u_{j+1} = 0$, and inductively $u_r = u_{r-2} u_{r-1} = 0$ for all $r \ge j+2$.
+\end{itemize}
+Thus $A(e_j) = e_j$, and $B(z_{j-1}) = \omega(A(e_{j-1}), A(e_j)) = z_{j-1}$.
+
+By induction, $(A, B) = (I_n, I_{n-1})$ for every $\alpha \in \Aut(P_n)$, which means $\Aut(P_n) = \Autc(P_n)$. Applying Theorem~A finishes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:embed}]
+By Cayley's theorem, any finite group $H$ embeds as permutation matrices into $\GL_n(\F_2)$ whenever $n \ge |H|$. For any $n \ge 4$ with $H \hookrightarrow \GL_n(\F_2)$, Theorem~A(1) and Theorem~\ref{thm:path} yield an embedding $H \hookrightarrow \GL_n(\F_2) \hookrightarrow \NHol(P_n)$ whose image meets $\Hol(P_n)$ trivially, hence also embeds into $T(P_n)$.
+\end{proof}
+
+\begin{remark}\label{rem:P4-P5}
+The smallest member of the family is $P_4$ of order $2^7 = 128$, with $|\Aut(P_4)| = 2^{12} = 4096$ and
+\[
+|T(P_4)| = 2^{18} \cdot |\GL_4(\F_2)| \cdot |\GL_3(\F_2)| = 2^{27} \cdot 3^3 \cdot 5 \cdot 7^2 = 887{,}850{,}270{,}720.
+\]
+Already for $P_4$, the linear permutations $\theta_{A, B}$ (with $(A, B) \in \GL_4(\F_2) \times \GL_3(\F_2)$) realize elements of orders $3, 5, 7, 15, 21, 35$ (and even $105$) in $T(P_4)$. At $n = 5$, the group $P_5$ of order $2^9 = 512$ has $|T(P_5)| = 2^{56} \cdot 3^4 \cdot 5^2 \cdot 7^2 \cdot 31$, realizing elements of order~$31$.
+\end{remark}
+
+\section{Small-order examples: order~$32$ and order~$64$}\label{sec:small}
+
+\subsection{An example of order~$32$ with $T(G_{32}) \cong S_4$}
+
+Let $R := \Z[\omega]/(4)$, where $\omega^2 + \omega + 1 = 0$. As an additive group $R \cong C_4 \times C_4$, with unique maximal ideal $2R \cong \F_4$ and residue field $R/2R \cong \F_4 = \{0, 1, \omega, \omega^2\}$. Because $(1 + 2\omega)^2 = 1 + 4\omega + 4\omega^2 \equiv 1 \pmod{4}$, multiplication by $1 + 2\omega$ defines an involution $\sigma \in \Aut(R)$. Let
+\[
+G_{32} := R \rtimes_{\sigma} C_2 = \bigl\{(u, k) : u \in R,\; k \in \Z/2\Z\bigr\},
+\]
+with multiplication $(u_1, k_1)(u_2, k_2) = (u_1 + (1 + 2\omega)^{k_1} u_2,\, k_1 + k_2)$. Setting $a = (1, 0)$, $b = (\omega, 0)$, and $t = (0, 1)$ gives the presentation
+\[
+G_{32} = \bigl\langle a, b, t \;\big|\; a^4 = b^4 = t^2 = 1,\; [a, b] = 1,\; tat = ab^2,\; tbt = a^2 b^3 \bigr\rangle.
+\]
+Direct calculation yields, for all $u \in R$,
+\begin{gather*}
+[t, (u, 0)] = (2\omega u, 0), \qquad (u, 0)^2 = (2u, 0), \\
+(u, 1)^2 = \bigl(2(1 + \omega)u, 0\bigr) = (2\omega^2 u, 0).
+\end{gather*}
+Hence $Z(G_{32}) = G_{32}' = \Phi(G_{32}) = 2R \cong C_2^2$ and $G_{32}/2R \cong \F_4 \oplus \F_2 \cong C_2^3$. The elements of order~$2$ in $G_{32}$ are the $3$ non-trivial elements of $2R$ together with the $4$ elements $(2c, 1)$ ($c \in \F_4$), for a total of~$7$ involutions (and $24$ elements of order~$4$). Moreover, every maximal subgroup $M \ne R$ contains some $(u, 0) \in (M \cap R) \setminus 2R$ and some $(v, 1) \in M \setminus R$, which satisfy $[(v, 1), (u, 0)] = [t, (u, 0)] = (2\omega u, 0) \ne (0, 0)$. Thus $R \cong C_4 \times C_4$ is the unique abelian maximal subgroup of $G_{32}$ and is therefore characteristic.
+
+\begin{proof}[Proof of Theorem~\ref{thm:G32}]
+Write $\bar{u} \in R/2R = \F_4$ for the reduction of $u \in R$ modulo~$2R$, and identify $2R$ with $\F_4$ via $2z \leftrightarrow z$.
+
+\emph{Step~1: Determination of $\Aut(G_{32})$.}
+Let $\alpha \in \Aut(G_{32})$. Since $R$ and $2R$ are characteristic, $\alpha$ induces an $\F_2$-linear automorphism $f \in \GL_2(\F_2)$ on $R/2R \cong \F_4$. Because the squaring map $(u, 0) \mapsto (2u, 0)$ induces an $\Aut(G_{32})$-equivariant isomorphism $R/2R \xrightarrow{\sim} 2R$, the action of $\alpha$ on $2R \cong \F_4$ is given by the same map $f$. Write $\alpha(t) = (v_0, 1)$ for some $v_0 \in R$. Since $(v_0, 0) \in R$ centralizes $\alpha(u, 0) \in R$, comparing both sides of $\alpha([t, (u, 0)]) = [\alpha(t), \alpha(u, 0)]$ gives
+\[
+\bigl(2\,f(\omega \bar{u}), 0\bigr) = \alpha(2\omega u, 0) = [(v_0, 1), \alpha(u, 0)] = [t, \alpha(u, 0)] = \bigl(2\omega\, f(\bar{u}), 0\bigr)
+\]
+for all $\bar{u} \in \F_4$. Thus $f(\omega \bar{u}) = \omega f(\bar{u})$, so $f$ is $\F_4$-linear, i.e., $f \in \F_4^\times \cong C_3$. Furthermore, from $t^2 = 1$ we obtain
+\[
+(0, 0) = \alpha(t)^2 = (v_0, 1)^2 = (2\omega^2 v_0, 0),
+\]
+forcing $v_0 \in 2R$. Consequently, whenever $f = \id$, $\alpha$ acts trivially on both $R/2R$ and $t \bmod 2R$, meaning $\alpha \in \Autc(G_{32}) \cong \Hom_{\F_2}(C_2^3, C_2^2) \cong C_2^6$. Conversely, $\alpha_\omega(u, k) := (\omega u, k)$ is an automorphism of $G_{32}$ of order~$3$ inducing multiplication by $\omega$ on $\F_4$. Hence
+\[
+\Aut(G_{32}) = \Autc(G_{32}) \rtimes \langle \alpha_\omega \rangle \cong C_2^6 \rtimes C_3,
+\]
+of order $64 \cdot 3 = 192$.
+
+\emph{Step~2: Classification of $\Aut(G_{32})$-equivariant bilinear forms.}
+Let $N_\gamma \trianglelefteq \Hol(G_{32})$ be a regular subgroup isomorphic to $G_{32}$, with associated $\Aut(G_{32})$-equivariant homomorphism $\gamma : (G_{32}, \circ_\gamma)^{\mathrm{op}} \to \Aut(G_{32})$ from Lemma~\ref{lem:miller}(1). Since $(G_{32}, \circ_\gamma) \cong G_{32}$ is a $2$-group and $\gamma$ is $\Aut(G_{32})$-equivariant, $\gamma(G_{32})$ is a normal $2$-subgroup of $\Aut(G_{32})$ and hence lies in its unique Sylow $2$-subgroup $O_2(\Aut(G_{32})) = \Autc(G_{32}) \cong C_2^6$.
+
+Because every element of $\Autc(G_{32})$ acts trivially modulo~$2R$, we have $x \circ_\gamma y \equiv xy \pmod{2R}$, so $(G_{32}, \circ_\gamma)/2R \cong G_{32}/2R \cong C_2^3$ and $\Phi(G_{32}, \circ_\gamma) \le 2R$. Comparing orders via $(G_{32}, \circ_\gamma) \cong G_{32}$ yields $\Phi(G_{32}, \circ_\gamma) = 2R$. Since $\Autc(G_{32})$ is elementary abelian of exponent~$2$, $\gamma$ vanishes on $2R$ and factors through $G_{32}/2R = \F_4 \oplus \F_2$. Thus $\gamma$ is uniquely determined by an $\F_2$-bilinear map $\Delta : (\F_4 \oplus \F_2)^2 \to \F_4$ via
+\[
+x \circ_\Delta y = x \cdot y \cdot \bigl(2\,\Delta(\bar{x}, \bar{y}), 0\bigr),
+\]
+where $\Autc(G_{32})$-equivariance is automatic and $\langle \alpha_\omega \rangle$-equivariance reads
+\[
+\Delta\bigl((\omega u_1, k_1),\, (\omega u_2, k_2)\bigr) = \omega\,\Delta\bigl((u_1, k_1),\, (u_2, k_2)\bigr)
+\]
+for all $u_1, u_2 \in \F_4$ and $k_1, k_2 \in \F_2$. Decomposing $\Delta$ by block:
+\begin{itemize}
+    \item the $(k_1, k_2)$-term $k_1 k_2 c_0$ must satisfy $c_0 = \omega c_0$, hence $c_0 = 0$;
+    \item the cross-terms $k_1 \phi_1(u_2) + k_2 \phi_2(u_1)$ must be $\F_4$-linear, hence of the form $k_1 \alpha u_2 + k_2 \beta u_1$ with $\alpha, \beta \in \F_4$;
+    \item every $\F_2$-bilinear map $\F_4 \times \F_4 \to \F_4$ has a unique polynomial expansion $c_{00} u_1 u_2 + c_{01} u_1 u_2^2 + c_{10} u_1^2 u_2 + c_{11} u_1^2 u_2^2$ ($c_{ij} \in \F_4$), whose monomials scale under $(u_1, u_2) \mapsto (\omega u_1, \omega u_2)$ by $\omega^2, 1, 1, \omega^4 = \omega$, respectively; only the last matches $\omega$.
+\end{itemize}
+Therefore there are precisely $4^3 = 64$ such $\Aut(G_{32})$-equivariant bilinear maps:
+\begin{equation}\label{eq:G32-delta}
+\Delta_{\alpha, \beta, \gamma}\bigl((u_1, k_1),\, (u_2, k_2)\bigr)
+= k_1 \alpha u_2 + k_2 \beta u_1 + \gamma\, u_1^2 u_2^2 \qquad (\alpha, \beta, \gamma \in \F_4).
+\end{equation}
+Conversely, every $\Delta_{\alpha,\beta,\gamma}$ defines a regular subgroup $N_\Delta \trianglelefteq \Hol(G_{32})$: it is $\Aut(G_{32})$-invariant by construction, and conjugation by $\rho(u, k)$ preserves $N_\Delta$ because $G_{32}' = 2R$ is central and $\Delta$ depends only on $G_{32}/2R$.
+
+\emph{Step~3: Counting isomorphic circle groups and proving $T(G_{32}) \cong S_4$.}
+In $(G_{32}, \circ) = (G_{32}, \circ_{\Delta_{\alpha,\beta,\gamma}})$, since $\gamma u_1^2 u_2^2$ is symmetric and $u^4 = u$ in $\F_4$, the subgroup $(R, \circ)$ is abelian and satisfies
+\begin{gather*}
+(u, 0)^{\circ 2} = \bigl(2(1 + \gamma)u, 0\bigr), \qquad t^{\circ 2} = (0, 0), \\
+[t, (u, 0)]_\circ = \bigl(2(\omega + \alpha + \beta)u, 0\bigr), \qquad
+(u, 1)^{\circ 2} = \bigl(2(1 + \omega + \alpha + \beta + \gamma)u, 0\bigr).
+\end{gather*}
+We classify the $64$ circle groups as summarized in Table~\ref{tab:G32}:
+\begin{enumerate}
+    \item If $\gamma = 1$ ($16$ triples), then $(u, 0)^{\circ 2} = (0, 0)$ for all $u \in R$, giving at least $15$ involutions in $(R, \circ)$, whereas $G_{32}$ has only~$7$; hence $(G_{32}, \circ) \not\cong G_{32}$.
+    \item Assume now $\gamma \ne 1$ ($3$ choices), so $(R, \circ) \cong C_4 \times C_4$, and set
+    \[
+    \lambda := \frac{\omega + \alpha + \beta}{1 + \gamma} \in \F_4.
+    \]
+    If $\lambda = 0$ ($12$ triples), then $[t, (u, 0)]_\circ = 0$ and $(G_{32}, \circ)$ is abelian. If $\lambda = 1$ ($12$ triples), then $1 + \omega + \alpha + \beta + \gamma = (1 + \gamma)(1 + \lambda) = 0$, so $(u, 1)^{\circ 2} = (0, 0)$ for all $u \in R$, giving $3 + 16 = 19$ involutions and $(G_{32}, \circ) \not\cong G_{32}$.
+    \item If $\gamma \ne 1$ and $\lambda \in \{\omega, \omega^2\}$ ($3 \times 4 \times 2 = 24$ triples: for each $\gamma \ne 1$ and each $\alpha \in \F_4$, two choices of $\beta$), choose a lift $\tilde{\lambda} \in R$ of $\lambda$ and set $a' := (1, 0)$, $b' := (\tilde{\lambda}, 0)$, $t' := (0, 1)$. Then $a'^{\circ 4} = b'^{\circ 4} = t'^{\circ 2} = 1$, $[a', b']_\circ = 1$, and
+    \begin{gather*}
+    [t', a']_\circ = \bigl(2(1+\gamma)\lambda, 0\bigr) = b'^{\circ 2}, \\
+    [t', b']_\circ = \bigl(2(1+\gamma)\lambda^2, 0\bigr) = \bigl(2(1+\gamma)(1+\lambda), 0\bigr) = a'^{\circ 2} \circ b'^{\circ 2},
+    \end{gather*}
+    since $\lambda^2 + \lambda + 1 = 0$ in $\F_4$. Moreover $a'^{\circ 2}$ and $b'^{\circ 2}$ are linearly independent in $2R$, so $\langle a', b', t' \rangle_\circ = G_{32}$ and the assignment $a \mapsto a',\, b \mapsto b',\, t \mapsto t'$ extends to a group isomorphism $\vartheta : (G_{32}, \cdot) \xrightarrow{\sim} (G_{32}, \circ)$.
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Classification of the $64$ $\Aut(G_{32})$-equivariant bilinear forms $\Delta_{\alpha,\beta,\gamma}$ in~\eqref{eq:G32-delta}.}\label{tab:G32}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+Parameter condition & Count & Involutions & Abelian? & Isomorphic to $G_{32}$? \\
+\midrule
+$\gamma = 1$ & $16$ & $\ge 15$ & varies & No \\
+$\gamma \ne 1,\; \lambda = 0$ & $12$ & $7$ & Yes & No \\
+$\gamma \ne 1,\; \lambda = 1$ & $12$ & $19$ & No & No \\
+$\gamma \ne 1,\; \lambda \in \{\omega, \omega^2\}$ & $24$ & $7$ & No & Yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Since distinct triples $(\alpha, \beta, \gamma)$ yield distinct regular subgroups $N_\Delta \trianglelefteq \Hol(G_{32})$, Lemma~\ref{lem:miller}(3) gives $|T(G_{32})| = 24$.
+
+To determine the isomorphism type of $T(G_{32})$, note that every $\vartheta \in \NHol(G_{32})$ with $\vartheta(0,0) = (0,0)$ preserves the characteristic subgroups $R$ and $2R$ of both $(G_{32}, \cdot)$ and $(G_{32}, \circ)$ (the latter also having $R$ as its unique abelian maximal subgroup), and therefore induces a pair of $\F_2$-linear maps on $(R/2R,\, 2R)$. For the explicit isomorphism $\vartheta$ constructed in~(3), this induced pair is $(\tau_\lambda,\, (1+\gamma)\tau_\lambda)$, where $\tau_\omega = \id_{\F_4}$ and $\tau_{\omega^2}(u) = u^2$ is the Frobenius automorphism of $\F_4$. Composing with $\Aut(G_{32})$, which induces the subgroup $\Gamma = \{(r, r) : r \in \F_4^\times\} \cong C_3$, the full set of induced pairs is the order-$18$ group $M := \{(r\tau_\lambda,\, rs\tau_\lambda) : r, s \in \F_4^\times,\; \lambda \in \{\omega, \omega^2\}\}$ in which $\Gamma$ is normal. Passing to the quotient yields
+\[
+Q := M/\Gamma = \bigl\{(\tau_\lambda,\, s\tau_\lambda)\Gamma : s \in \F_4^\times,\; \lambda \in \{\omega, \omega^2\}\bigr\} \cong \F_4^\times \rtimes \Gal(\F_4/\F_2) \cong S_3
+\]
+of order~$6$, giving a surjective homomorphism $\pi : T(G_{32}) \to Q \cong S_3$.
+
+The kernel $V_4 := \ker(\pi)$ has order~$4$ and consists of the cosets of the four permutations
+\[
+\varphi_\alpha(u, k) := (u + 2k\alpha u,\, k) \qquad (\alpha \in \F_4),
+\]
+which correspond to $\Delta_{\alpha, \alpha, 0}$ (direct check: $\varphi_\alpha((u_1,k_1)(u_2,k_2)) = \varphi_\alpha(u_1,k_1) \circ_{\Delta_{\alpha,\alpha,0}} \varphi_\alpha(u_2,k_2)$) and satisfy $\varphi_{\alpha_1} \circ \varphi_{\alpha_2} = \varphi_{\alpha_1 + \alpha_2}$, so $V_4 \cong C_2^2$. Let $\vartheta$ be any isomorphism from~(3), and write $\vartheta^{-1}(u, k) = (u', k)$, where $\overline{u'} = \tau_\lambda^{-1}(\bar{u}) = \tau_\lambda(\bar{u})$. Since $(2k\alpha u', 0) \in 2R$ is central and $\Delta$ vanishes on $2R$, we have
+\begin{align*}
+(\vartheta \circ \varphi_\alpha \circ \vartheta^{-1})(u, k)
+&= \vartheta\bigl((u', k) \cdot (2k\alpha u', 0)\bigr)
+= \vartheta(u', k) \circ \vartheta(2k\alpha u', 0) \\
+&= (u, k) \cdot \bigl(2(1+\gamma)\tau_\lambda(k\alpha \overline{u'}), 0\bigr) \\
+&= \bigl(u + 2k\,(1+\gamma)\tau_\lambda(\alpha)\,u,\, k\bigr)
+= \varphi_{(1+\gamma)\tau_\lambda(\alpha)}(u, k).
+\end{align*}
+Thus $T(G_{32})/V_4 \cong S_3$ acts faithfully on $V_4 \setminus \{1\}$ (indeed, as $\F_4^\times \rtimes \Gal(\F_4/\F_2)$ on $\F_4^\times$). Choose $P_3 \in \Syl_3(T(G_{32}))$. Because $P_3$ acts fixed-point-freely on $V_4 \setminus \{1\}$, we have $N_{V_4}(P_3) = 1$; since the Sylow $3$-subgroup $P_3 V_4 / V_4$ of $T(G_{32})/V_4 \cong S_3$ is normal, we have $P_3 V_4 \trianglelefteq T(G_{32})$, and the Frattini argument gives $T(G_{32}) = V_4 N_{T(G_{32})}(P_3)$, whence $[T(G_{32}) : N_{T(G_{32})}(P_3)] = |V_4| = 4$. The conjugation action of $T(G_{32})$ on its four Sylow $3$-subgroups defines a homomorphism $\Phi : T(G_{32}) \to S_4$. Its kernel $K = \ker(\Phi) \trianglelefteq T(G_{32})$ lies in $N_{T(G_{32})}(P_3)$, hence $K \cap V_4 \le N_{V_4}(P_3) = 1$. Since $K$ is normal in $T(G_{32})$, its image $KV_4/V_4$ in $T(G_{32})/V_4 \cong S_3$ is a normal subgroup, so $KV_4/V_4$ is $1$, $C_3$, or $S_3$. If $KV_4/V_4 \ne 1$, then $|K| = |KV_4/V_4| \cdot |K \cap V_4| \in \{3, 6\}$; the number of Sylow $3$-subgroups of $K$ divides $|K|/3 \in \{1, 2\}$ and is congruent to $1$ modulo~$3$, hence equals~$1$, so $K$ contains a Sylow $3$-subgroup $P$ of $T(G_{32})$ that is normalized by $K$. As $K \trianglelefteq T(G_{32})$, every conjugate of $P$ lies in $K$ and is a Sylow $3$-subgroup of $K$, so it equals $P$; thus $P \trianglelefteq T(G_{32})$ is the unique Sylow $3$-subgroup, contradicting $[T(G_{32}) : N_{T(G_{32})}(P_3)] = 4$. Hence $KV_4/V_4 = 1$, i.e. $K \le V_4$, and $K \cap V_4 = 1$ gives $K = 1$. Comparing orders gives $T(G_{32}) \cong S_4 \cong \AGammaL_1(\F_4)$.
+\end{proof}
+
+\begin{example}[Explicit order-$3$ witness in $\NHol(G_{32}) \setminus \Hol(G_{32})$]
+In the basis $x_0 = t$, $x_1 = a$, $x_2 = b$, $z_0 = b^2$, $z_1 = a^2 b^2$, every element of $G_{32}$ has a unique normal form $x_0^{a_0} x_1^{a_1} x_2^{a_2} z_0^{c_0} z_1^{c_1}$ ($a_i, c_j \in \F_2$). Setting $B(z_0) = z_1$ and $B(z_1) = z_0 z_1$, the permutation $\theta_3 \in S_{32}$ defined by
+\[
+\theta_3\bigl(x_0^{a_0} x_1^{a_1} x_2^{a_2} z_0^{c_0} z_1^{c_1}\bigr)
+:= x_0^{a_0} x_1^{a_1} x_2^{a_2} \cdot B(z_0^{c_0} z_1^{c_1}) \cdot z_0^{\,a_0 a_1 + a_0 a_2 + a_1 a_2} z_1^{\,a_0 a_1}
+\]
+satisfies $\theta_3^3 = \id$ (since $B^3 = I$ and $I + B + B^2 = 0$), belongs to $\NHol(G_{32}) \setminus \Hol(G_{32})$, and represents an element of order~$3$ in $T(G_{32})$.
+\end{example}
+
+\subsection{A $2$-group-automorphism example of order~$64$}
+
+Since $|\Aut(G_{32})| = 192$ is itself divisible by~$3$, we complement Theorem~\ref{thm:G32} with an order-$64$ example (smaller than $P_4$ of order~$128$) whose automorphism group is a $2$-group while $3 \mid |T(G)|$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:G64}]
+Let $V = \F_2^4$ (basis $e_0, e_1, e_2, e_3$) and $W = \F_2^2$ (basis $z_0, z_1$). Define $G_{64} = (V \times W, \cdot)$ via~\eqref{eq:bilinear-group} with
+\[
+\beta_0(a, b) := \bigl(a_1 b_0 + a_2 b_0 + a_3 b_2 + a_1 b_1 + a_3 b_3,\;\; a_2 b_0 + a_1 b_1\bigr).
+\]
+Equivalently, $G_{64}$ has the class-$2$ presentation
+\begin{multline*}
+G_{64} = \bigl\langle x_0, x_1, x_2, x_3 \;\big|\; \text{\rm class } 2,\; [x_i,x_j]^2 = 1,\\
+x_0^2 = x_2^2 = 1,\; x_3^2 = [x_0,x_1] = [x_2,x_3],\\
+x_1^2 = [x_0,x_2],\; [x_0,x_3] = [x_1,x_2] = [x_1,x_3] = 1 \bigr\rangle.
+\end{multline*}
+Indeed, the relations bound the order of the presented group by $2^4 \cdot 2^2 = 64$, and $(V \times W, \cdot)$ satisfies all of them.
+Its commutator and squaring maps are
+\begin{align*}
+\omega(u, v) &= \bigl(u_0 v_1 + u_1 v_0 + u_0 v_2 + u_2 v_0 + u_2 v_3 + u_3 v_2,\;\; u_0 v_2 + u_2 v_0\bigr), \\
+q(u) &= \bigl(u_0 u_1 + u_0 u_2 + u_2 u_3 + u_1 + u_3,\;\; u_0 u_2 + u_1\bigr).
+\end{align*}
+First, $\omega(e_0, e_1) = z_0$ and $\omega(e_0, e_2) = z_0 + z_1$ span $W$. If $u \in \Rad(\omega)$, then $\omega(u, e_1) = u_0 z_0 = 0 \implies u_0 = 0$, $\omega(u, e_3) = u_2 z_0 = 0 \implies u_2 = 0$, $\omega(u, e_0) = u_1 z_0 = 0 \implies u_1 = 0$, and $\omega(u, e_2) = u_3 z_0 = 0 \implies u_3 = 0$. Hence $G_{64}$ is special of exponent~$4$, and $|\Autc(G_{64})| = 2^{4 \cdot 2} = 2^8$.
+
+Next, we determine $\Aut(G_{64})/\Autc(G_{64})$. For $u \in V$, $q(u) = 0$ holds if and only if $u_1 = u_0 u_2$ and $u_0 u_2 + u_3(1 + u_2) = 0$. If $u_2 = 0$, this forces $u_1 = u_3 = 0$ (giving $0, e_0$); if $u_2 = 1$, it forces $u_0 = u_1 = 0$ with $u_3 \in \F_2$ free (giving $e_2, e_2 + e_3$). Thus the zero-square locus is
+\[
+I_0 = \{0,\; e_0,\; e_2,\; e_2 + e_3\}.
+\]
+Evaluating $\omega$ on the three unordered pairs in $I_0 \setminus \{0\}$ gives
+\[
+\omega(e_2, e_2 + e_3) = z_0, \qquad \omega(e_0, e_2) = \omega(e_0, e_2 + e_3) = z_0 + z_1.
+\]
+Consequently, any pair $(A, B) \in \GL_4(\F_2) \times \GL_2(\F_2)$ induced by $\alpha \in \Aut(G_{64})$ must preserve $I_0 \setminus \{0\}$, fix the unique element $e_0$ whose two incident pairs share the same $\omega$-value, preserve $\{e_2, e_2 + e_3\}$, and fix both $z_0$ and $z_0 + z_1$. Therefore $B = I_2$, $A(e_0) = e_0$, $A(e_2) \in \{e_2, e_2 + e_3\}$, and $A(e_3) = A(e_2) + A(e_2 + e_3) = e_3$. Writing $u := A(e_1)$, the conditions $\omega(u, e_3) = 0$ and $\omega(u, e_2) = 0$ (as $\omega(e_1, e_2) = \omega(e_1, e_3) = 0$) force $u_2 = 0$ and $u_0 = u_3 = 0$; since $u \ne 0$, we obtain $A(e_1) = e_1$. Thus $|\Aut(G_{64})/\Autc(G_{64})| \le 2$. On the other hand, the map
+\[
+\alpha_0(a_0, a_1, a_2, a_3;\; c_0, c_1) := (a_0, a_1, a_2, a_2 + a_3;\; c_0 + a_2 a_3, c_1)
+\]
+satisfies $\alpha_0^2(a; c) = (a; c_0 + a_2, c_1) \in \Autc(G_{64})$ (so $\alpha_0$ is a bijection of order~$4$), satisfies $\alpha_0((a, c) \cdot (b, d)) = \alpha_0(a, c) \cdot \alpha_0(b, d)$ by direct expansion, and induces $A(e_2) = e_2 + e_3 \ne e_2$. Hence $\Aut(G_{64}) = \langle \Autc(G_{64}), \alpha_0 \rangle$ has order $2 \cdot 2^8 = 2^9$.
+
+Finally, define the linear permutation $\theta \in S(G_{64})$ of order~$3$ by
+\[
+\theta(a_0, a_1, a_2, a_3;\; c_0, c_1) := (a_1, a_0 + a_1, a_2, a_3;\; c_0, c_1).
+\]
+By the exact calculation of Step~1 in the proof of Theorem~A, $\theta = \theta_{A_3, I_2}$ normalizes $\Autc(G_{64})$ and conjugates every $\rho(b, d)$ into $\rho(G_{64})\Autc(G_{64}) \le \Hol(G_{64})$. Furthermore, $\theta$ modifies only $(a_0, a_1)$ while $\alpha_0$ modifies only $(a_3, c_0)$ using $(a_2, a_3)$, so $\theta \circ \alpha_0 = \alpha_0 \circ \theta$. Hence $\theta$ normalizes $\Aut(G_{64}) = \langle \Autc(G_{64}), \alpha_0 \rangle$ and therefore lies in $\NHol(G_{64})$. Because $\theta(0, 0) = (0, 0)$ and $\theta$ induces a transformation of order~$3$ on $G_{64}/W$ whereas every element of $\Aut(G_{64})$ induces a transformation of order dividing~$2$, we have $\theta \notin \Hol(G_{64})$. Thus $\theta\,\Hol(G_{64})$ has exact order~$3$ in $T(G_{64})$, whence $3 \mid |T(G_{64})|$.
+\end{proof}
+
+\subsection{Computational and formal verification}\label{sec:comp}
+
+\begin{remark}[GAP~4 identifications, minimality, and uniqueness up to order~$32$]\label{rem:gap}
+All explicit finite examples in Sections~\ref{sec:path} and~\ref{sec:small} have been independently verified in GAP~4 using the \texttt{smallgrp} and \texttt{autpgrp} packages (script \texttt{verify\_20\_108c.g}); key invariants are summarized in Table~\ref{tab:gap-summary}. Specifically:
+\begin{itemize}
+    \item $G_{32} \cong \texttt{SmallGroup(32, 33)}$ (structure $(C_4 \times C_4) \rtimes C_2$), with $|\Aut(G_{32})| = 192$ and $T(G_{32}) \cong S_4$ of order~$24$ (cross-checked via both $N_{S_{32}}(\Hol(G_{32}))/\Hol(G_{32})$ and enumeration of regular normal subgroups of $\Hol(G_{32})$ isomorphic to $G_{32}$);
+    \item $G_{64} \cong \texttt{SmallGroup(64, 223)}$, with $|\Aut(G_{64})| = 512 = 2^9$, $|\Hol(G_{64})| = 32{,}768 = 2^{15}$, and the explicit linear permutation $\theta$ of order~$3$ normalizing $\Hol(G_{64})$ with exact order~$3$ modulo $\Hol(G_{64})$;
+    \item $P_4 \cong \texttt{SmallGroup(128, 1151)}$, with $|\Aut(P_4)| = 4096 = 2^{12}$, $|\Hol(P_4)| = 524{,}288 = 2^{19}$, and explicit linear permutations $\theta_{A_5, I_3}, \theta_{A_7, I_3} \in \NHol(P_4)$ (where $A_5, A_7 \in \GL_4(\F_2)$ are block-companion matrices of $x^4+x^3+x^2+x+1$ and $(x^3+x+1)(x+1)$, of orders~$5$ and~$7$, respectively) of exact orders~$5$ and~$7$ modulo $\Hol(P_4)$;
+    \item for $P_5$ of order~$512$, the explicit linear permutation $\theta_{A_{31}, I_4}$ (where $A_{31} \in \GL_5(\F_2)$ is the companion matrix of the primitive polynomial $x^5+x^2+1$, of order~$31$) normalizes $\rho(P_5) \rtimes \Autc(P_5) = \Hol(P_5)$ (using Theorem~\ref{thm:path}, with $|\Hol(P_5)| = 2^{29}$) and has exact order~$31$ modulo $\Hol(P_5)$.
+\end{itemize}
+Furthermore, an exhaustive GAP~4 enumeration over all $22$ nontrivial finite $2$-groups of order at most~$16$ shows that $|T(G)|$ is a power of~$2$ for every such group, attaining the maximum $|T(G)| = 16$ with $T(G) \cong C_2 \times D_8$ at \texttt{SmallGroup(16, 8)}. Extending the census to all $51$ groups of order~$32$ (computing $|T(G)|$ via regular normal subgroups of $\Hol(G)$ and directly via $[N_{S_{32}}(\Hol(G)) : \Hol(G)]$ for \texttt{SmallGroup(32, 9)} and \texttt{SmallGroup(32, 25)}) reveals that \texttt{SmallGroup(32, 33)} $= G_{32}$ is the \emph{unique} group of order~$32$ whose $|T(G)|$ has an odd prime divisor, whereas all remaining $50$ groups of order~$32$ satisfy $|T(G)| \mid 128$. Consequently, $32$ is the exact minimum order of a finite $2$-group for which $|T(G)|$ is not a power of~$2$, and $G_{32}$ is the unique minimal example up to isomorphism.
+\end{remark}
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}%
+\caption{GAP~4 verification summary for the explicit finite $2$-group witnesses.}\label{tab:gap-summary}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Group & $|G|$ & \texttt{IdSmallGroup} & $|\Aut(G)|$ & Verified odd-order witness / $T(G)$ \\
+\midrule
+$G_{32}$ & $32$ & $[32, 33]$ & $192 = 2^6 \cdot 3$ & $T(G_{32}) \cong S_4$ ($|T| = 24$, unique for $|G| \le 32$) \\
+$G_{64}$ & $64$ & $[64, 223]$ & $512 = 2^9$ & $\theta \in \NHol(G_{64})$, exact order~$3 \bmod \Hol(G_{64})$ \\
+$P_4$ & $128$ & $[128, 1151]$ & $4096 = 2^{12}$ & $\theta_{A_5,I_3},\, \theta_{A_7,I_3}$, exact orders~$5, 7 \bmod \Hol(P_4)$ \\
+$P_5$ & $512$ & --- & $2^{20}$ (Thm.~\ref{thm:path}) & $\theta_{A_{31},I_4}$, exact order~$31 \bmod \Hol(P_5)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Lean~4 formal verification]\label{rem:lean}
+To complement the finite GAP~4 checks with machine-checked certainty for the infinite family $P_n$ ($n \ge 4$), we formalized the core embedding engine and rigidity proof in Lean~4 (\texttt{v4.37.0-rc2}, Mathlib commit \texttt{9f5e3ee2}) across five modules (\texttt{Kourovka20108c.lean}, \texttt{Holomorph.lean}, \texttt{BilinearGroup.lean}, \texttt{PathGroup.lean}, and \texttt{UniversalEmbedding.lean}; $1{,}520$ lines in total, with zero \texttt{sorry}, \texttt{admit}, or custom axioms). Specifically, the following theorems are formally verified with axiom footprint restricted exclusively to Lean's standard \texttt{[propext, Classical.choice, Quot.sound]}:
+\begin{itemize}
+    \item \texttt{BilinGroup.thetaHom\_injective\_mod\_Hol}: Theorem~A(1), embedding $\GL(V) \times \GL(W)$ injectively into $\NHol(G)$ and $T(G)$ whenever $\Aut(G) = \Autc(G)$;
+    \item \texttt{pathGroup\_allAutCentral}: Theorem~\ref{thm:path}, proving $\Aut(P_n) = \Autc(P_n)$ for every integer $n \ge 4$ (parameterized as $m = n - 1 \ge 3$, alongside exact order $2^{2m+1}$, exponent~$4$, and center $\{0\} \times W$);
+    \item \texttt{universal\_embedding\_into\_T} and \texttt{kourovka\_20\_108c\_p2}: Corollary~\ref{cor:embed}, showing that every finite group $H$ embeds injectively into $T(P_{m+1})$ ($m = \vert{}H\vert{} + 3 \ge 3$) and that every prime $q$ divides $\vert{}T(P_{m+1})\vert{}$ for a finite class-$2$, exponent-$4$ group of order $2^{2m+1}$.
+\end{itemize}
+\end{remark}
+
+\begin{thebibliography}{9}
+
+\bibitem{Car16}
+A.~Caranti,
+\emph{A simple construction for a class of $p$-groups with all of their automorphisms central},
+Rend. Semin. Mat. Univ. Padova \textbf{135} (2016), 251--258.
+
+\bibitem{Car18}
+A.~Caranti,
+\emph{Multiple holomorphs of finite $p$-groups of class two},
+J. Algebra \textbf{516} (2018), 352--372.
+
+\bibitem{CT23}
+A.~Caranti and C.~Tsang,
+\emph{Finite $p$-groups of class two with a large multiple holomorph},
+J. Algebra \textbf{617} (2023), 476--499.
+
+\bibitem{KM}
+E.~I.~Khukhro and V.~D.~Mazurov (eds.),
+\emph{Unsolved Problems in Group Theory. The Kourovka Notebook},
+20th/21st ed., Sobolev Institute of Mathematics, Novosibirsk, arXiv:1401.0300.
+
+\bibitem{Koh15}
+T.~Kohl,
+\emph{Multiple holomorphs of dihedral and quaternionic groups},
+Comm. Algebra \textbf{43} (2015), no.~10, 4290--4304.
+
+\bibitem{Mil08}
+G.~A.~Miller,
+\emph{On the multiple holomorphs of a group},
+Math. Ann. \textbf{66} (1908), no.~1, 133--142.
+
+\end{thebibliography}
+
+\end{document}

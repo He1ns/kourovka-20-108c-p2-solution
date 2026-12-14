@@ -1,0 +1,10 @@
+.lake/
+*.aux
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+paper/*.log
+.DS_Store
+Thumbs.db

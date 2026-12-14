@@ -1,0 +1,127 @@
+============================================================
+TASK 1: G32 Identification, |Aut(G32)|, and T(G32) ~= S4
+============================================================
+Size(G32) = 32
+GAP_ID_G32 = [ 32, 33 ]
+StructureDescription(G32) = (C4 x C4) : C2
+|Aut(G32)| = 192 (expected 192)
+|T(G32)| = 24 (expected 24)
+StructureDescription(T(G32)) = S4 (expected S4)
+Cross-check by NormalSubgroups = 24
+
+============================================================
+TASK 2: Exhaustive check of all 22 2-groups of order <= 16
+============================================================
+SmallGroup(2, 1): |Aut|=1, |T(G)|=1, T(G)=1
+SmallGroup(4, 1): |Aut|=2, |T(G)|=1, T(G)=1
+SmallGroup(4, 2): |Aut|=6, |T(G)|=1, T(G)=1
+SmallGroup(8, 1): |Aut|=4, |T(G)|=2, T(G)=C2
+SmallGroup(8, 2): |Aut|=8, |T(G)|=2, T(G)=C2
+SmallGroup(8, 3): |Aut|=8, |T(G)|=2, T(G)=C2
+SmallGroup(8, 4): |Aut|=24, |T(G)|=2, T(G)=C2
+SmallGroup(8, 5): |Aut|=168, |T(G)|=1, T(G)=1
+SmallGroup(16, 1): |Aut|=8, |T(G)|=2, T(G)=C2
+SmallGroup(16, 2): |Aut|=96, |T(G)|=1, T(G)=1
+SmallGroup(16, 3): |Aut|=32, |T(G)|=4, T(G)=C2 x C2
+SmallGroup(16, 4): |Aut|=32, |T(G)|=8, T(G)=D8
+SmallGroup(16, 5): |Aut|=16, |T(G)|=4, T(G)=C2 x C2
+SmallGroup(16, 6): |Aut|=16, |T(G)|=4, T(G)=C2 x C2
+SmallGroup(16, 7): |Aut|=32, |T(G)|=4, T(G)=C2 x C2
+SmallGroup(16, 8): |Aut|=16, |T(G)|=16, T(G)=C2 x D8
+SmallGroup(16, 9): |Aut|=32, |T(G)|=4, T(G)=C2 x C2
+SmallGroup(16, 10): |Aut|=192, |T(G)|=1, T(G)=1
+SmallGroup(16, 11): |Aut|=64, |T(G)|=2, T(G)=C2
+SmallGroup(16, 12): |Aut|=192, |T(G)|=2, T(G)=C2
+SmallGroup(16, 13): |Aut|=48, |T(G)|=2, T(G)=C2
+SmallGroup(16, 14): |Aut|=20160, |T(G)|=1, T(G)=1
+ALL_LE16_POWER_OF_2 = true, MAX_T_LE16 = 16
+
+============================================================
+TASK 3: Exhaustive census of all 51 groups of order 32
+============================================================
+SmallGroup(32, 1): |Aut|=16, |T(G)|=2
+SmallGroup(32, 2): |Aut|=384, |T(G)|=2
+SmallGroup(32, 3): |Aut|=128, |T(G)|=4
+SmallGroup(32, 4): |Aut|=128, |T(G)|=4
+SmallGroup(32, 5): |Aut|=64, |T(G)|=16
+SmallGroup(32, 6): |Aut|=64, |T(G)|=8
+SmallGroup(32, 7): |Aut|=128, |T(G)|=8
+SmallGroup(32, 8): |Aut|=128, |T(G)|=8
+[FALLBACK] SmallGroup(32, 
+9): NormalSubgroups exceeded 30 s; used Normalizer/Index
+SmallGroup(32, 9): |Aut|=64, |T(G)|=128
+SmallGroup(32, 10): |Aut|=64, |T(G)|=128
+SmallGroup(32, 11): |Aut|=32, |T(G)|=32
+SmallGroup(32, 12): |Aut|=64, |T(G)|=16
+SmallGroup(32, 13): |Aut|=128, |T(G)|=16
+SmallGroup(32, 14): |Aut|=128, |T(G)|=16
+SmallGroup(32, 15): |Aut|=64, |T(G)|=8
+SmallGroup(32, 16): |Aut|=32, |T(G)|=4
+SmallGroup(32, 17): |Aut|=32, |T(G)|=4
+SmallGroup(32, 18): |Aut|=128, |T(G)|=4
+SmallGroup(32, 19): |Aut|=64, |T(G)|=16
+SmallGroup(32, 20): |Aut|=128, |T(G)|=4
+SmallGroup(32, 21): |Aut|=1536, |T(G)|=1
+SmallGroup(32, 22): |Aut|=512, |T(G)|=4
+SmallGroup(32, 23): |Aut|=512, |T(G)|=8
+SmallGroup(32, 24): |Aut|=256, |T(G)|=16
+[FALLBACK] SmallGroup(32, 
+25): NormalSubgroups exceeded 30 s; used Normalizer/Index
+SmallGroup(32, 25): |Aut|=128, |T(G)|=128
+SmallGroup(32, 26): |Aut|=384, |T(G)|=8
+SmallGroup(32, 27): |Aut|=384, |T(G)|=2
+SmallGroup(32, 28): |Aut|=128, |T(G)|=128
+SmallGroup(32, 29): |Aut|=128, |T(G)|=128
+SmallGroup(32, 30): |Aut|=128, |T(G)|=64
+SmallGroup(32, 31): |Aut|=256, |T(G)|=16
+SmallGroup(32, 32): |Aut|=256, |T(G)|=16
+>>> ODD PRIME HIT: SmallGroup(32, 33): |Aut|=192, |T(G)|=24, T(G)=S4
+SmallGroup(32, 34): |Aut|=1536, |T(G)|=2
+SmallGroup(32, 35): |Aut|=512, |T(G)|=4
+SmallGroup(32, 36): |Aut|=384, |T(G)|=2
+SmallGroup(32, 37): |Aut|=128, |T(G)|=4
+SmallGroup(32, 38): |Aut|=96, |T(G)|=4
+SmallGroup(32, 39): |Aut|=256, |T(G)|=4
+SmallGroup(32, 40): |Aut|=128, |T(G)|=16
+SmallGroup(32, 41): |Aut|=256, |T(G)|=4
+SmallGroup(32, 42): |Aut|=64, |T(G)|=32
+SmallGroup(32, 43): |Aut|=64, |T(G)|=32
+SmallGroup(32, 44): |Aut|=64, |T(G)|=32
+SmallGroup(32, 45): |Aut|=21504, |T(G)|=1
+SmallGroup(32, 46): |Aut|=3072, |T(G)|=2
+SmallGroup(32, 47): |Aut|=9216, |T(G)|=2
+SmallGroup(32, 48): |Aut|=768, |T(G)|=2
+SmallGroup(32, 49): |Aut|=1152, |T(G)|=2
+SmallGroup(32, 50): |Aut|=1920, |T(G)|=2
+SmallGroup(32, 51): |Aut|=9999360, |T(G)|=1
+GAP_ORDER_32_LIST = [ [ 33, 24, "S4" ] ]
+
+============================================================
+TASK 4: G64 Identification, |Aut(G64)| = 512, and order-3 theta
+============================================================
+GAP_ID_G64 = [ 64, 223 ]
+|Aut(G64)| = 512 (expected 512)
+|Hol(G64)| = 32768 (expected 32768)
+Order(theta64) = 3 (expected 3)
+theta64 normalizes Hol(G64) = true (expected true)
+Order of theta64 mod Hol(G64) = 3 (expected 3)
+
+============================================================
+TASK 5: Path-graph groups P4 (order 128) and P5 (order 512)
+============================================================
+GAP_ID_P4 = [ 128, 1151 ]
+|Aut(P4)| = 4096 (expected 4096)
+|Hol(P4)| = 524288 (expected 524288)
+P4 theta_5: ord=5, norm=true, ord_mod_Hol=5
+P4 theta_7: ord=7, norm=true, ord_mod_Hol=7
+|P5| = 512 (expected 512)
+|Hol(P5)| = 536870912 (expected 536870912)
+P5 theta_31: ord=31, norm=true, ord_mod_Hol=31
+
+==================== PLACEHOLDER SUMMARY ====================
+[GAP_ID_G32]            = [ 32, 33 ]
+[GAP_ID_G64]            = [ 64, 223 ]
+[GAP_ID_P4]             = [ 128, 1151 ]
+[GAP_ORDER_LE16_RESULT] = all_power_of_2=true, max_|T(G)|=16
+[GAP_ORDER_32_LIST]     = [ [ 33, 24, "S4" ] ]
+=============================================================
